@@ -1,12 +1,26 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Tabs } from "expo-router";
+import { homeColors } from "../../components/home/home-theme";
+
 export default function TabBar() {
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: homeColors.primary,
+        tabBarInactiveTintColor: homeColors.navy,
+        tabBarItemStyle: {
+          alignItems: "center",
+          justifyContent: "center",
+          height: 100,
+          // paddingVertical: 8,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: "الرئيسية",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "home" : "home-outline"}
@@ -17,12 +31,25 @@ export default function TabBar() {
         }}
       />
       <Tabs.Screen
-        name="saved"
+        name="search"
         options={{
-          title: "saved",
+          title: "بحث",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? "bookmark" : "bookmark-outline"}
+              name={focused ? "search" : "search-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="favorites"
+        options={{
+          title: "المفضلة",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "heart" : "heart-outline"}
               size={size}
               color={color}
             />
@@ -32,7 +59,7 @@ export default function TabBar() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: "profile",
+          title: "حسابي",
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "person" : "person-outline"}
