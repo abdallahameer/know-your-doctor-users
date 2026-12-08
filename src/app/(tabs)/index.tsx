@@ -1,4 +1,4 @@
-import { DoctorSearchBar } from "@/components/doctorSearchBar";
+import { DoctorSearchBar } from "@/components/searchComponents/doctorSearchBar";
 import { FlatList, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {

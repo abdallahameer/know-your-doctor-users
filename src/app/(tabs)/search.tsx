@@ -1,11 +1,27 @@
-import { Text, View } from "react-native";
+import DoctorSearchResults from "@/components/searchComponents/DoctorSearchResults";
+import SpecialtySearchPicker from "@/components/searchComponents/SpecialtySearchPicker";
+import { useRouter } from "expo-router";
+import { useState } from "react";
 
 export default function SearchTab() {
+  const router = useRouter();
+  const [selectedSpecialty, setSelectedSpecialty] = useState<string | null>(
+    null,
+  );
+
+  if (selectedSpecialty) {
+    return (
+      <DoctorSearchResults
+        specialty={selectedSpecialty}
+        onBack={() => setSelectedSpecialty(null)}
+      />
+    );
+  }
+
   return (
-    <View className="items-center justify-center flex-1 px-6 bg-slate-50">
-      <Text className="text-xl font-bold text-center text-blue-500">
-        Edit src/app/index.tsx to edit this screen.
-      </Text>
-    </View>
+    <SpecialtySearchPicker
+      onSelectSpecialty={setSelectedSpecialty}
+      onBack={() => router.back()}
+    />
   );
 }
